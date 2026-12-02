@@ -144,8 +144,14 @@ review:
     No human mathematical review yet. Two AI agents audited each other's work.
     The statement uses only integer arithmetic. The closure (388 modules) was
     scanned for sorry, axioms and kernel bypasses, rebuilt from a clean clone on
-    Linux, and replayed with leanchecker. nanoda, configured as `lake comparator`
-    runs it, accepted the whole proof (166,254 declarations).
+    Linux, and replayed with leanchecker. Two certificate modules
+    (ElevenArchiveBatches/Range1000, ElevenPrimeBatch100) later had private
+    proofs rewritten so that multithreaded nanoda can check them; the Linux
+    clean-clone run and the full leanchecker replay were on the earlier
+    version, and the two changed modules and Solution were rebuilt and replayed
+    with leanchecker afterwards. nanoda, configured as `lake comparator` runs
+    it, accepted the whole current proof (166,254 declarations). A full
+    `lake comparator` run has not been completed.
 
 alignment:
   namespace: "ElevenElevenFive"

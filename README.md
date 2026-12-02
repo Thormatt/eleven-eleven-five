@@ -42,7 +42,8 @@ repro/reproduce.sh              # build, source scan, leanchecker replay, statem
 `#print axioms` on the main theorem gives only `propext`, `Classical.choice` and `Quot.sound`.
 
 `lake comparator` also runs the nanoda kernel. With its default settings (4 worker threads, 8 MB
-stack) it checks the whole proof in about 40 minutes and needs about 8 GB of RAM.
+stack), nanoda alone took about 40 minutes and 7.3 GB of RAM on the whole proof (Apple silicon).
+A full `lake comparator` run, with all its kernels, has not been completed on our machines.
 
 ## Authorship and AI use
 
