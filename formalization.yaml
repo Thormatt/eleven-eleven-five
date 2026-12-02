@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "The residual case of x^11 + y^11 = z^5"
+  description: >-
+    A Lean 4 / Mathlib proof that every primitive integer solution of
+    a^11 + b^11 = c^5 with abc ≠ 0 and 10 | ab has 11 | a + b. This is the
+    class of solutions left open by Chen–Koutsianas and
+    Billerey–Chen–Dieulefait–Freitas. The proof descends over the real
+    cyclotomic field Q(zeta_11)^+ to a genus-two curve and a degree-25 field L,
+    and needs only that the class number of L is odd. Oddness is proved without
+    GRH. Explicit principal generators cover every prime ideal of norm up to
+    150,000, and a Weil explicit-formula bound for the quadratic class
+    characters of L is proved in Lean.
+  authors:
+    - "Thor Matthiasson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thor Matthiasson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11R29", "11Y40", "11G30"]
+
+sources:
+  - title: "The generalized Fermat equation x^11 + y^11 = z^5"
+    authors:
+      - "Manvir Jaswal"
+    id: "doi:10.5281/zenodo.23149241"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.23149241"
+    relationship: "independently-proves"
+    note: >-
+      Unrefereed preprint (4 October 2026). Its Theorem C claims the full
+      equation, including this residual case, by a different argument (a
+      quotient of X_0(p) and Chabauty over Q(sqrt 5)). Its Remark 7.12
+      sketches the route formalized here: descent over Q(zeta_11)^+, the
+      degree-25 field L = k(((2+t)/4)^(1/5)), and a local finish on a
+      genus-two curve, with class number one for L. We derived this route
+      independently (adapting Best-Dahmen-Freitas) before finding the
+      preprint, and found Remark 7.12 afterwards; the remark has priority.
+      This formalization needs only odd class number for L and proves it
+      without GRH.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the generalized Fermat equation x^13 + y^13 = z^n"
+    authors:
+      - "Alex J. Best"
+      - "Sander R. Dahmen"
+      - "Nuno Freitas"
+    id: "arXiv:2510.12092"
+    type: "paper"
+    location: "https://arxiv.org/abs/2510.12092"
+    relationship: "background"
+    note: >-
+      Their treatment of (13,13,5) is the method template that this route
+      adapts to (11,11,5): descent over the real cyclotomic field to
+      genus-two curves. Not formalized.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A modular approach to Fermat equations of signature (p,p,5) using Frey hyperelliptic curves"
+    authors:
+      - "Imin Chen"
+      - "Angelos Koutsianas"
+    id: "arXiv:2210.02316v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2210.02316v2"
+    relationship: "background"
+    note: >-
+      Theorem 1.1 at n = 11 (with BCDF) reduces the full equation to the
+      residual class proved here. Not formalized; used only as a hypothesis in
+      repro/StatementCheck.lean.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Darmon's program for the generalized Fermat equation, I"
+    authors:
+      - "Nicolas Billerey"
+      - "Imin Chen"
+      - "Luis Dieulefait"
+      - "Nuno Freitas"
+    id: "arXiv:2205.15861v5"
+    type: "paper"
+    location: "https://arxiv.org/abs/2205.15861v5"
+    relationship: "background"
+    note: >-
+      Theorem 1.5 at n = 5 (with CK) reduces the full equation to the
+      residual class proved here. Not formalized; used only as a hypothesis in
+      repro/StatementCheck.lean.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the residual case (Challenge.lean), unconditionally, over
+    the integers with arbitrary signs. Not formalized: the theorems of
+    Chen–Koutsianas and Billerey–Chen–Dieulefait–Freitas. So the full equation
+    x^11 + y^11 = z^5 is proved in Lean only conditionally on them, as
+    hypotheses (repro/StatementCheck.lean, not part of the Comparator check).
+    The Beal conjecture is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra"]
+      framework: "Claude Code and Codex CLI"
+      tool_setup: >-
+        Two coding agents working in one repository, each independently
+        reviewing the other's results, with Lean, Mathlib, PARI/GP and Python.
+        The human author directed the work and made the decisions.
+      cost:
+        wall_time: "about 3 days for the formal proof (2026-11-27 to 2026-11-29), then 2 days of independent checking"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple silicon), plus one Linux container rebuild"
+      prompting_notes: >-
+        The author set the goals and approved each decision. The two agents coordinated
+        through a shared task board in the repository and reviewed each other's results.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean proofs, certificate generators and numerical bounds were written
+    by AI agents (Claude Code and Codex) under the author's direction. Every
+    component was cross-checked by the other agent. The certificates are
+    checked by `decide +kernel` inside Lean, not trusted from the generators.
+
+fidelity:
+  divergences: >-
+    Relative to the route sketched in Jaswal's Remark 7.12: odd class number of L instead of class
+    number one, proved with principal generators up to norm 150,000 and a
+    Lean-proved explicit-formula bound in place of a cited Belabas–Diaz y
+    Diaz–Friedman estimate. The field identification with the remark's
+    k(((2+t)/4)^(1/5)) is by two generator identities checked in Lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No human mathematical review yet. Two AI agents audited each other's work.
+    The statement uses only integer arithmetic. The closure (388 modules) was
+    scanned for sorry, axioms and kernel bypasses, rebuilt from a clean clone on
+    Linux, and replayed with leanchecker. nanoda, configured as `lake comparator`
+    runs it, accepted the whole proof (166,254 declarations).
+
+alignment:
+  namespace: "ElevenElevenFive"
+  statements:
+    - source: "The residual class 10 | ab, 11 ∤ a + b left open by CK and BCDF; claimed in Jaswal, Theorem C"
+      lean: "ElevenElevenFive.residual_case"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Integer form with arbitrary signs: abc ≠ 0, gcd(gcd(a, b), c) = 1,
+        a^11 + b^11 = c^5 and 10 | ab imply 11 | a + b.
+
+acknowledgements: >-
+  Mathlib and the Lean FRO tooling (leanchecker, lean4export, nanoda). The
+  method follows Best-Dahmen-Freitas; Manvir Jaswal's Remark 7.12 sketched the
+  same route first.

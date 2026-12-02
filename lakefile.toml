@@ -1,0 +1,27 @@
+name = "Proofs"
+version = "0.1.0"
+defaultTargets = ["Proofs", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+# Pinned to the Mathlib tag that matches lean-toolchain. Bump both together.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The proof development: the import closure of the main theorem (388 modules).
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
