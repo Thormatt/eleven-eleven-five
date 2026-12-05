@@ -1,5 +1,7 @@
 # The residual case of x¹¹ + y¹¹ = z⁵ in Lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24851522.svg)](https://doi.org/10.5281/zenodo.24851522)
+
 A Lean 4 / Mathlib proof of the following theorem.
 
 > Let a, b, c be integers with abc ≠ 0, gcd(a, b, c) = 1 and a¹¹ + b¹¹ = c⁵. If 10 divides ab,
