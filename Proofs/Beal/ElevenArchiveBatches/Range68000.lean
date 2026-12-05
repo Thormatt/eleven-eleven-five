@@ -3,6 +3,7 @@
 module
 
 public import Proofs.Beal.ElevenBatchRange
+public import Proofs.Beal.ElevenFastResidue
 
 /-! # Principal ideals over rational primes from 67001 through 68000
 
@@ -2990,7 +2991,9 @@ private theorem normRow6688 : normChecked witnessRow6688 = true := by decide +ke
 
 private theorem normRow6689 : normChecked witnessRow6689 = true := by decide +kernel
 
-private theorem group67033_1Residue : ElevenResidueCertificate.verify 67033 67033 ElevenDenseWitness.minpolyCoeffs (group67033_1.ws.map Witness.numerator) group67033_1.cert = true := by decide +kernel
+private theorem group67033_1Residue : ElevenResidueCertificate.verify 67033 67033 ElevenDenseWitness.minpolyCoeffs (group67033_1.ws.map Witness.numerator) group67033_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67033_1Checked : checkGroup 67033 67033 group67033_1.ws group67033_1.cert = true := by
   unfold checkGroup
@@ -3017,7 +3020,9 @@ private theorem normRow6693 : normChecked witnessRow6693 = true := by decide +ke
 
 private theorem normRow6694 : normChecked witnessRow6694 = true := by decide +kernel
 
-private theorem group67057_1Residue : ElevenResidueCertificate.verify 67057 67057 ElevenDenseWitness.minpolyCoeffs (group67057_1.ws.map Witness.numerator) group67057_1.cert = true := by decide +kernel
+private theorem group67057_1Residue : ElevenResidueCertificate.verify 67057 67057 ElevenDenseWitness.minpolyCoeffs (group67057_1.ws.map Witness.numerator) group67057_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67057_1Checked : checkGroup 67057 67057 group67057_1.ws group67057_1.cert = true := by
   unfold checkGroup
@@ -3044,7 +3049,9 @@ private theorem normRow6698 : normChecked witnessRow6698 = true := by decide +ke
 
 private theorem normRow6699 : normChecked witnessRow6699 = true := by decide +kernel
 
-private theorem group67079_1Residue : ElevenResidueCertificate.verify 67079 67079 ElevenDenseWitness.minpolyCoeffs (group67079_1.ws.map Witness.numerator) group67079_1.cert = true := by decide +kernel
+private theorem group67079_1Residue : ElevenResidueCertificate.verify 67079 67079 ElevenDenseWitness.minpolyCoeffs (group67079_1.ws.map Witness.numerator) group67079_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67079_1Checked : checkGroup 67079 67079 group67079_1.ws group67079_1.cert = true := by
   unfold checkGroup
@@ -3180,7 +3187,9 @@ private theorem normRow6713 : normChecked witnessRow6713 = true := by decide +ke
 
 private theorem normRow6714 : normChecked witnessRow6714 = true := by decide +kernel
 
-private theorem group67187_1Residue : ElevenResidueCertificate.verify 67187 67187 ElevenDenseWitness.minpolyCoeffs (group67187_1.ws.map Witness.numerator) group67187_1.cert = true := by decide +kernel
+private theorem group67187_1Residue : ElevenResidueCertificate.verify 67187 67187 ElevenDenseWitness.minpolyCoeffs (group67187_1.ws.map Witness.numerator) group67187_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67187_1Checked : checkGroup 67187 67187 group67187_1.ws group67187_1.cert = true := by
   unfold checkGroup
@@ -3207,7 +3216,9 @@ private theorem normRow6718 : normChecked witnessRow6718 = true := by decide +ke
 
 private theorem normRow6719 : normChecked witnessRow6719 = true := by decide +kernel
 
-private theorem group67189_1Residue : ElevenResidueCertificate.verify 67189 67189 ElevenDenseWitness.minpolyCoeffs (group67189_1.ws.map Witness.numerator) group67189_1.cert = true := by decide +kernel
+private theorem group67189_1Residue : ElevenResidueCertificate.verify 67189 67189 ElevenDenseWitness.minpolyCoeffs (group67189_1.ws.map Witness.numerator) group67189_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67189_1Checked : checkGroup 67189 67189 group67189_1.ws group67189_1.cert = true := by
   unfold checkGroup
@@ -3234,7 +3245,9 @@ private theorem normRow6723 : normChecked witnessRow6723 = true := by decide +ke
 
 private theorem normRow6724 : normChecked witnessRow6724 = true := by decide +kernel
 
-private theorem group67211_1Residue : ElevenResidueCertificate.verify 67211 67211 ElevenDenseWitness.minpolyCoeffs (group67211_1.ws.map Witness.numerator) group67211_1.cert = true := by decide +kernel
+private theorem group67211_1Residue : ElevenResidueCertificate.verify 67211 67211 ElevenDenseWitness.minpolyCoeffs (group67211_1.ws.map Witness.numerator) group67211_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67211_1Checked : checkGroup 67211 67211 group67211_1.ws group67211_1.cert = true := by
   unfold checkGroup
@@ -3251,7 +3264,9 @@ open ElevenArchiveFamily ElevenPrimeBatch ElevenResidueCertificate
 set_option maxRecDepth 16000
 set_option maxHeartbeats 10000000
 
-private theorem group67231_1Residue : ElevenResidueCertificate.verify 67231 67231 ElevenDenseWitness.minpolyCoeffs (group67231_1.ws.map Witness.numerator) group67231_1.cert = true := by decide +kernel
+private theorem group67231_1Residue : ElevenResidueCertificate.verify 67231 67231 ElevenDenseWitness.minpolyCoeffs (group67231_1.ws.map Witness.numerator) group67231_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67231_1Checked : checkGroup 67231 67231 group67231_1.ws group67231_1.cert = true := by
   unfold checkGroup
@@ -3278,7 +3293,9 @@ private theorem normRow6728 : normChecked witnessRow6728 = true := by decide +ke
 
 private theorem normRow6729 : normChecked witnessRow6729 = true := by decide +kernel
 
-private theorem group67343_1Residue : ElevenResidueCertificate.verify 67343 67343 ElevenDenseWitness.minpolyCoeffs (group67343_1.ws.map Witness.numerator) group67343_1.cert = true := by decide +kernel
+private theorem group67343_1Residue : ElevenResidueCertificate.verify 67343 67343 ElevenDenseWitness.minpolyCoeffs (group67343_1.ws.map Witness.numerator) group67343_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67343_1Checked : checkGroup 67343 67343 group67343_1.ws group67343_1.cert = true := by
   unfold checkGroup
@@ -3305,7 +3322,9 @@ private theorem normRow6733 : normChecked witnessRow6733 = true := by decide +ke
 
 private theorem normRow6734 : normChecked witnessRow6734 = true := by decide +kernel
 
-private theorem group67409_1Residue : ElevenResidueCertificate.verify 67409 67409 ElevenDenseWitness.minpolyCoeffs (group67409_1.ws.map Witness.numerator) group67409_1.cert = true := by decide +kernel
+private theorem group67409_1Residue : ElevenResidueCertificate.verify 67409 67409 ElevenDenseWitness.minpolyCoeffs (group67409_1.ws.map Witness.numerator) group67409_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67409_1Checked : checkGroup 67409 67409 group67409_1.ws group67409_1.cert = true := by
   unfold checkGroup
@@ -3332,7 +3351,9 @@ private theorem normRow6738 : normChecked witnessRow6738 = true := by decide +ke
 
 private theorem normRow6739 : normChecked witnessRow6739 = true := by decide +kernel
 
-private theorem group67429_1Residue : ElevenResidueCertificate.verify 67429 67429 ElevenDenseWitness.minpolyCoeffs (group67429_1.ws.map Witness.numerator) group67429_1.cert = true := by decide +kernel
+private theorem group67429_1Residue : ElevenResidueCertificate.verify 67429 67429 ElevenDenseWitness.minpolyCoeffs (group67429_1.ws.map Witness.numerator) group67429_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67429_1Checked : checkGroup 67429 67429 group67429_1.ws group67429_1.cert = true := by
   unfold checkGroup
@@ -3359,7 +3380,9 @@ private theorem normRow6743 : normChecked witnessRow6743 = true := by decide +ke
 
 private theorem normRow6744 : normChecked witnessRow6744 = true := by decide +kernel
 
-private theorem group67453_1Residue : ElevenResidueCertificate.verify 67453 67453 ElevenDenseWitness.minpolyCoeffs (group67453_1.ws.map Witness.numerator) group67453_1.cert = true := by decide +kernel
+private theorem group67453_1Residue : ElevenResidueCertificate.verify 67453 67453 ElevenDenseWitness.minpolyCoeffs (group67453_1.ws.map Witness.numerator) group67453_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67453_1Checked : checkGroup 67453 67453 group67453_1.ws group67453_1.cert = true := by
   unfold checkGroup
@@ -3386,7 +3409,9 @@ private theorem normRow6748 : normChecked witnessRow6748 = true := by decide +ke
 
 private theorem normRow6749 : normChecked witnessRow6749 = true := by decide +kernel
 
-private theorem group67607_1Residue : ElevenResidueCertificate.verify 67607 67607 ElevenDenseWitness.minpolyCoeffs (group67607_1.ws.map Witness.numerator) group67607_1.cert = true := by decide +kernel
+private theorem group67607_1Residue : ElevenResidueCertificate.verify 67607 67607 ElevenDenseWitness.minpolyCoeffs (group67607_1.ws.map Witness.numerator) group67607_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67607_1Checked : checkGroup 67607 67607 group67607_1.ws group67607_1.cert = true := by
   unfold checkGroup
@@ -3403,7 +3428,9 @@ open ElevenArchiveFamily ElevenPrimeBatch ElevenResidueCertificate
 set_option maxRecDepth 16000
 set_option maxHeartbeats 10000000
 
-private theorem group67651_1Residue : ElevenResidueCertificate.verify 67651 67651 ElevenDenseWitness.minpolyCoeffs (group67651_1.ws.map Witness.numerator) group67651_1.cert = true := by decide +kernel
+private theorem group67651_1Residue : ElevenResidueCertificate.verify 67651 67651 ElevenDenseWitness.minpolyCoeffs (group67651_1.ws.map Witness.numerator) group67651_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67651_1Checked : checkGroup 67651 67651 group67651_1.ws group67651_1.cert = true := by
   unfold checkGroup
@@ -3430,7 +3457,9 @@ private theorem normRow6753 : normChecked witnessRow6753 = true := by decide +ke
 
 private theorem normRow6754 : normChecked witnessRow6754 = true := by decide +kernel
 
-private theorem group67759_1Residue : ElevenResidueCertificate.verify 67759 67759 ElevenDenseWitness.minpolyCoeffs (group67759_1.ws.map Witness.numerator) group67759_1.cert = true := by decide +kernel
+private theorem group67759_1Residue : ElevenResidueCertificate.verify 67759 67759 ElevenDenseWitness.minpolyCoeffs (group67759_1.ws.map Witness.numerator) group67759_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67759_1Checked : checkGroup 67759 67759 group67759_1.ws group67759_1.cert = true := by
   unfold checkGroup
@@ -3457,7 +3486,9 @@ private theorem normRow6758 : normChecked witnessRow6758 = true := by decide +ke
 
 private theorem normRow6759 : normChecked witnessRow6759 = true := by decide +kernel
 
-private theorem group67783_1Residue : ElevenResidueCertificate.verify 67783 67783 ElevenDenseWitness.minpolyCoeffs (group67783_1.ws.map Witness.numerator) group67783_1.cert = true := by decide +kernel
+private theorem group67783_1Residue : ElevenResidueCertificate.verify 67783 67783 ElevenDenseWitness.minpolyCoeffs (group67783_1.ws.map Witness.numerator) group67783_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67783_1Checked : checkGroup 67783 67783 group67783_1.ws group67783_1.cert = true := by
   unfold checkGroup
@@ -3484,7 +3515,9 @@ private theorem normRow6763 : normChecked witnessRow6763 = true := by decide +ke
 
 private theorem normRow6764 : normChecked witnessRow6764 = true := by decide +kernel
 
-private theorem group67891_1Residue : ElevenResidueCertificate.verify 67891 67891 ElevenDenseWitness.minpolyCoeffs (group67891_1.ws.map Witness.numerator) group67891_1.cert = true := by decide +kernel
+private theorem group67891_1Residue : ElevenResidueCertificate.verify 67891 67891 ElevenDenseWitness.minpolyCoeffs (group67891_1.ws.map Witness.numerator) group67891_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67891_1Checked : checkGroup 67891 67891 group67891_1.ws group67891_1.cert = true := by
   unfold checkGroup
@@ -3511,7 +3544,9 @@ private theorem normRow6768 : normChecked witnessRow6768 = true := by decide +ke
 
 private theorem normRow6769 : normChecked witnessRow6769 = true := by decide +kernel
 
-private theorem group67957_1Residue : ElevenResidueCertificate.verify 67957 67957 ElevenDenseWitness.minpolyCoeffs (group67957_1.ws.map Witness.numerator) group67957_1.cert = true := by decide +kernel
+private theorem group67957_1Residue : ElevenResidueCertificate.verify 67957 67957 ElevenDenseWitness.minpolyCoeffs (group67957_1.ws.map Witness.numerator) group67957_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67957_1Checked : checkGroup 67957 67957 group67957_1.ws group67957_1.cert = true := by
   unfold checkGroup
@@ -3538,7 +3573,9 @@ private theorem normRow6773 : normChecked witnessRow6773 = true := by decide +ke
 
 private theorem normRow6774 : normChecked witnessRow6774 = true := by decide +kernel
 
-private theorem group67979_1Residue : ElevenResidueCertificate.verify 67979 67979 ElevenDenseWitness.minpolyCoeffs (group67979_1.ws.map Witness.numerator) group67979_1.cert = true := by decide +kernel
+private theorem group67979_1Residue : ElevenResidueCertificate.verify 67979 67979 ElevenDenseWitness.minpolyCoeffs (group67979_1.ws.map Witness.numerator) group67979_1.cert = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem group67979_1Checked : checkGroup 67979 67979 group67979_1.ws group67979_1.cert = true := by
   unfold checkGroup

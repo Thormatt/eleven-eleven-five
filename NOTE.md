@@ -95,7 +95,7 @@ What this work adds:
 | Check | Status |
 |---|---|
 | Kernel build, standard axioms only, on the final theorem and its main inputs | done (macOS) |
-| Source scan of the 388-module import closure: no `sorry`, axiom, `opaque`, `unsafe`, `extern`, `native_decide`, kernel bypass | done |
+| Source scan of the import closure (388 modules; 389 in version 1.1, scanned again): no `sorry`, axiom, `opaque`, `unsafe`, `extern`, `native_decide`, kernel bypass | done |
 | `leanchecker` replay of every module of the closure, one at a time | done (macOS) |
 | Negative control: `leanchecker` rejects a kernel-bypassed proof of False (which `#print axioms` misses) | done |
 | Cross-review of every component by two AI agents (see "Authorship") | done |
@@ -103,7 +103,10 @@ What this work adds:
 | Second, independent kernel: nanoda on the whole proof (one export of the main theorem and all its dependencies), configured as `lake comparator` runs it (4 worker threads, default 8 MB stack) | done: 166,254 declarations, zero typechecker errors and one pretty-printer diagnostic (41 min, 7.3 GB) |
 | The same, single-threaded with a 64 MB stack, on the earlier version of two certificate modules (see below) | done: 166,249 declarations, zero typechecker errors and one pretty-printer diagnostic (2.0 h, 3.6 GB) |
 | Full `lake comparator` run (Challenge/Solution statement match; Lean, nanoda and con-ron kernels on the whole proof, all three inside the comparator, whereas Palomar replays con-ron separately) | done (macOS, without the Linux sandbox): "Your solution is okay!"; con-ron accepted 163,704 declarations; 6.1 h, 15 GB peak. Two earlier attempts on the same machine had been stopped for lack of free memory |
-| Palomar registry verification (December 2026) | **not completed**: the build passed (29 min, 16 cores); the kernel check was stopped at the standard 5.5-hour limit |
+| Palomar registry verification of version 1.0.0 (December 2026) | **not completed**: the build passed (29 min, 16 cores); the kernel check was stopped at the standard 5.5-hour limit |
+| Version 1.1: `lake comparator` with Palomar's protected configuration (Lean and nanoda), on the version 1.1 files (they match this `MANIFEST.sha256`) | done twice, independently by each agent (macOS, without the Linux sandbox): "Your solution is okay!", 2 h 21 min, 7.6 GB peak; the two solution exports are byte-identical |
+| Version 1.1: con-ron on that export, as Palomar replays it (2 workers, verified mode) | done: accepted 163,730 declarations, 2 h 16 min, 10.3 GB |
+| Version 1.1: Palomar registry verification | not yet submitted |
 | Mathlib declarations the proof uses, rechecked by Lean's kernel | done as part of the `lake comparator` run above, which checks the exported theorem with all its dependencies (nanoda did the same earlier). The rest of Mathlib was not replayed |
 | CK and BCDF: comparison with the journal versions | **not done** |
 
@@ -115,6 +118,17 @@ definition (`GroupsOk`); no public statement or definition did. The
 changed modules were rebuilt, replayed with `leanchecker`, and checked again by nanoda as part of the
 whole proof (first row above). The Linux clean-clone run and the full `leanchecker` replay were done on
 the earlier version.
+
+### Version 1.1
+
+Version 1.1 adds one module, `ElevenFastResidue`, with a polynomial multiplication that skips zero
+coefficients, and the theorem `BealVerifierBenchmark.fastVerify_eq`: the new certificate checker returns the
+same boolean as the original `verify` on every input. In 150 certificate modules, 2,687 proofs of the form
+`verify … = true := by decide +kernel` now first apply `verified_of_fast` and then run `decide +kernel` on the
+faster checker. The other 93 certificate proofs (hand-split computations) are unchanged. A line-by-line
+comparison with version 1.0.0 shows no other change: every statement and every certificate datum is the same.
+The Linux clean-clone run and the per-module `leanchecker` replay in the table were done on earlier versions;
+for version 1.1 the whole proof was checked by the comparator and con-ron as listed.
 
 ## 5. Reproduce
 

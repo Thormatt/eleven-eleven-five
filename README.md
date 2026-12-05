@@ -23,8 +23,10 @@ needs only that the class number of a degree-25 field is odd, and proves that wi
 - `Challenge.lean`: the statement to audit. It imports one Mathlib file and uses only integer
   arithmetic, `Int.gcd` and divisibility.
 - `Solution.lean`: the same theorem, proved from the development.
-- `Proofs/Beal/`: the proof development, 388 modules. 152 of them are `decide +kernel`
-  certificates: principal generators for prime ideals and numerical bounds. The generator comments
+- `Proofs/Beal/`: the proof development, 389 modules. 152 of them are `decide +kernel`
+  certificates: principal generators for prime ideals and numerical bounds. Since version 1.1 most
+  certificates are checked through `ElevenFastResidue`, a faster checker proved equal to the original
+  one (see "Version 1.1" below). The generator comments
   in some files name scripts by their path in the original working repository.
 - `comparator.json`: the configuration for `lake comparator`.
 - `formalization.yaml`: metadata for the [Palomar registry](https://palomar-registry.org/).
@@ -37,23 +39,38 @@ needs only that the class number of a degree-25 field is odd, and proves that wi
 ```sh
 lake exe cache get
 lake build                      # about 3.5 h on one core; some modules need 5 GB of RAM
-lake comparator                 # Linux with bubblewrap; about 6 h and 15 GB of RAM
+lake comparator                 # Linux with bubblewrap; Lean + nanoda, about 2.5 h and 8 GB of RAM
 repro/reproduce.sh              # build, source scan, leanchecker replay, statement and axiom check
 ```
 
 `#print axioms` on the main theorem gives only `propext`, `Classical.choice` and `Quot.sound`.
 
-A full `lake comparator` run passed on 4 December 2026 ("Your solution is okay!"): the statement
-match, plus three kernels on the whole proof (Lean's own kernel, nanoda and con-ron). This is
-slightly stricter than Palomar's setup, which runs Lean's kernel and nanoda inside the comparator and
-replays con-ron separately afterwards. It ran on an Apple silicon Mac with 24 GB of RAM, without the
-sandbox (which needs Linux), and took about 6 hours with a 15 GB peak.
+Checks on the current version (1.1), on an Apple silicon Mac with 24 GB of RAM and without the
+sandbox (which needs Linux):
 
-Commit 22412db (the same proof; only documentation has changed since) was submitted to the
-[Palomar registry](https://palomar-registry.org/) in December 2026.
-Palomar built the proof, but its standard verification run stopped at its 5.5-hour time limit while
-the kernels were still checking it, so the proof is **not registered there**. If it is registered
-later, a link will be added here.
+- `lake comparator` with Palomar's protected configuration (Lean's own kernel and nanoda): "Your
+  solution is okay!" in 2 h 21 min, 7.6 GB peak. Two separate runs, one by each agent, got the
+  same result and byte-identical exports.
+- con-ron, the third kernel, run on the same export the way Palomar replays it (2 workers): accepted
+  all 163,730 declarations in 2 h 16 min.
+
+Version 1.0.0 (the same theorem, with the original certificate checker) passed a full `lake comparator`
+run with all three kernels on 4 December 2026, in about 6 hours. See [NOTE.md](NOTE.md) for every
+check and which version it ran on.
+
+### Version 1.1
+
+Version 1.0.0 was submitted to the [Palomar registry](https://palomar-registry.org/) in December 2026.
+Palomar built it, but its standard verification run stopped at its 5.5-hour time limit while the
+kernels were still checking it, so that version is **not registered there**.
+
+Version 1.1 changes only how the certificates are checked: the polynomial multiplication inside the
+certificate checker skips zero coefficients. `BealVerifierBenchmark.fastVerify_eq` (in `ElevenFastResidue.lean`) proves the new checker
+gives the same answer as the old one on every input, and 2,687 certificate proofs now go through
+it. No theorem statement and no certificate data changed: the 150 changed files differ from
+version 1.0.0 only in one added import and in how those proofs end. The Lean + nanoda check
+takes about 40 % less time. Whether that is enough for Palomar's time limit is not yet known; the result will be
+added here.
 
 ## How this was made
 
@@ -63,7 +80,7 @@ later, a link will be added here.
 - **How:** the agents coordinated through a shared task board. Each result was reviewed
   independently by the other agent before it counted as done. Certificates were generated with
   PARI/GP and Python and are checked by Lean's kernel, not trusted from the generators.
-- **When:** 25 November to 2 December 2026; the formal proof itself took about three days.
+- **When:** 25 November to 2 December 2026; the formal proof itself took about three days. The faster checker of version 1.1 was written and checked on 3–4 December.
 - **Cost:** not tracked. Prompts and agent logs are not published.
 - **Review:** no human mathematician has reviewed the proof in full. What was and was not checked
   is listed in [NOTE.md](NOTE.md). `formalization.yaml` has the same information in

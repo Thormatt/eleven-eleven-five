@@ -1,6 +1,7 @@
 module
 
 public import Proofs.Beal.ElevenPrimeExtensionBatches.Basic
+public import Proofs.Beal.ElevenFastResidue
 
 /-! # Degree-one primes for the 150,000 norm bound over rational primes 87001 through 88000
 
@@ -342,7 +343,9 @@ private noncomputable def cert87011 : Certificate := ⟨[
 
 private theorem cover87011 :
     verify 87011 87011 ElevenDenseWitness.minpolyCoeffs
-      (tags87011.map (fun t => linearCoeffs t.1)) cert87011 = true := by decide +kernel
+      (tags87011.map (fun t => linearCoeffs t.1)) cert87011 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87011 : familyChecked 87011 tags87011 cert87011 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -527,7 +530,9 @@ private noncomputable def cert87119 : Certificate := ⟨[
 
 private theorem cover87119 :
     verify 87119 87119 ElevenDenseWitness.minpolyCoeffs
-      (tags87119.map (fun t => linearCoeffs t.1)) cert87119 = true := by decide +kernel
+      (tags87119.map (fun t => linearCoeffs t.1)) cert87119 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87119 : familyChecked 87119 tags87119 cert87119 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -709,7 +714,9 @@ private noncomputable def cert87121 : Certificate := ⟨[
 
 private theorem cover87121 :
     verify 87121 87121 ElevenDenseWitness.minpolyCoeffs
-      (tags87121.map (fun t => linearCoeffs t.1)) cert87121 = true := by decide +kernel
+      (tags87121.map (fun t => linearCoeffs t.1)) cert87121 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87121 : familyChecked 87121 tags87121 cert87121 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -886,7 +893,9 @@ private noncomputable def cert87187 : Certificate := ⟨[
 
 private theorem cover87187 :
     verify 87187 87187 ElevenDenseWitness.minpolyCoeffs
-      (tags87187.map (fun t => linearCoeffs t.1)) cert87187 = true := by decide +kernel
+      (tags87187.map (fun t => linearCoeffs t.1)) cert87187 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87187 : familyChecked 87187 tags87187 cert87187 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -1071,7 +1080,9 @@ private noncomputable def cert87251 : Certificate := ⟨[
 
 private theorem cover87251 :
     verify 87251 87251 ElevenDenseWitness.minpolyCoeffs
-      (tags87251.map (fun t => linearCoeffs t.1)) cert87251 = true := by decide +kernel
+      (tags87251.map (fun t => linearCoeffs t.1)) cert87251 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87251 : familyChecked 87251 tags87251 cert87251 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -1254,7 +1265,9 @@ private noncomputable def cert87253 : Certificate := ⟨[
 
 private theorem cover87253 :
     verify 87253 87253 ElevenDenseWitness.minpolyCoeffs
-      (tags87253.map (fun t => linearCoeffs t.1)) cert87253 = true := by decide +kernel
+      (tags87253.map (fun t => linearCoeffs t.1)) cert87253 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87253 : familyChecked 87253 tags87253 cert87253 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -1438,7 +1451,9 @@ private noncomputable def cert87317 : Certificate := ⟨[
 
 private theorem cover87317 :
     verify 87317 87317 ElevenDenseWitness.minpolyCoeffs
-      (tags87317.map (fun t => linearCoeffs t.1)) cert87317 = true := by decide +kernel
+      (tags87317.map (fun t => linearCoeffs t.1)) cert87317 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87317 : familyChecked 87317 tags87317 cert87317 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -1621,7 +1636,9 @@ private noncomputable def cert87383 : Certificate := ⟨[
 
 private theorem cover87383 :
     verify 87383 87383 ElevenDenseWitness.minpolyCoeffs
-      (tags87383.map (fun t => linearCoeffs t.1)) cert87383 = true := by decide +kernel
+      (tags87383.map (fun t => linearCoeffs t.1)) cert87383 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87383 : familyChecked 87383 tags87383 cert87383 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -1805,7 +1822,9 @@ private noncomputable def cert87407 : Certificate := ⟨[
 
 private theorem cover87407 :
     verify 87407 87407 ElevenDenseWitness.minpolyCoeffs
-      (tags87407.map (fun t => linearCoeffs t.1)) cert87407 = true := by decide +kernel
+      (tags87407.map (fun t => linearCoeffs t.1)) cert87407 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87407 : familyChecked 87407 tags87407 cert87407 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -1989,7 +2008,9 @@ private noncomputable def cert87427 : Certificate := ⟨[
 
 private theorem cover87427 :
     verify 87427 87427 ElevenDenseWitness.minpolyCoeffs
-      (tags87427.map (fun t => linearCoeffs t.1)) cert87427 = true := by decide +kernel
+      (tags87427.map (fun t => linearCoeffs t.1)) cert87427 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87427 : familyChecked 87427 tags87427 cert87427 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -2170,7 +2191,9 @@ private noncomputable def cert87473 : Certificate := ⟨[
 
 private theorem cover87473 :
     verify 87473 87473 ElevenDenseWitness.minpolyCoeffs
-      (tags87473.map (fun t => linearCoeffs t.1)) cert87473 = true := by decide +kernel
+      (tags87473.map (fun t => linearCoeffs t.1)) cert87473 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87473 : familyChecked 87473 tags87473 cert87473 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -2355,7 +2378,9 @@ private noncomputable def cert87517 : Certificate := ⟨[
 
 private theorem cover87517 :
     verify 87517 87517 ElevenDenseWitness.minpolyCoeffs
-      (tags87517.map (fun t => linearCoeffs t.1)) cert87517 = true := by decide +kernel
+      (tags87517.map (fun t => linearCoeffs t.1)) cert87517 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87517 : familyChecked 87517 tags87517 cert87517 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -2538,7 +2563,9 @@ private noncomputable def cert87539 : Certificate := ⟨[
 
 private theorem cover87539 :
     verify 87539 87539 ElevenDenseWitness.minpolyCoeffs
-      (tags87539.map (fun t => linearCoeffs t.1)) cert87539 = true := by decide +kernel
+      (tags87539.map (fun t => linearCoeffs t.1)) cert87539 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87539 : familyChecked 87539 tags87539 cert87539 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -2723,7 +2750,9 @@ private noncomputable def cert87559 : Certificate := ⟨[
 
 private theorem cover87559 :
     verify 87559 87559 ElevenDenseWitness.minpolyCoeffs
-      (tags87559.map (fun t => linearCoeffs t.1)) cert87559 = true := by decide +kernel
+      (tags87559.map (fun t => linearCoeffs t.1)) cert87559 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87559 : familyChecked 87559 tags87559 cert87559 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -2907,7 +2936,9 @@ private noncomputable def cert87583 : Certificate := ⟨[
 
 private theorem cover87583 :
     verify 87583 87583 ElevenDenseWitness.minpolyCoeffs
-      (tags87583.map (fun t => linearCoeffs t.1)) cert87583 = true := by decide +kernel
+      (tags87583.map (fun t => linearCoeffs t.1)) cert87583 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87583 : familyChecked 87583 tags87583 cert87583 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -3092,7 +3123,9 @@ private noncomputable def cert87649 : Certificate := ⟨[
 
 private theorem cover87649 :
     verify 87649 87649 ElevenDenseWitness.minpolyCoeffs
-      (tags87649.map (fun t => linearCoeffs t.1)) cert87649 = true := by decide +kernel
+      (tags87649.map (fun t => linearCoeffs t.1)) cert87649 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87649 : familyChecked 87649 tags87649 cert87649 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -3277,7 +3310,9 @@ private noncomputable def cert87671 : Certificate := ⟨[
 
 private theorem cover87671 :
     verify 87671 87671 ElevenDenseWitness.minpolyCoeffs
-      (tags87671.map (fun t => linearCoeffs t.1)) cert87671 = true := by decide +kernel
+      (tags87671.map (fun t => linearCoeffs t.1)) cert87671 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87671 : familyChecked 87671 tags87671 cert87671 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -3615,7 +3650,9 @@ private noncomputable def cert87691 : Certificate := ⟨[
 
 private theorem cover87691 :
     verify 87691 87691 ElevenDenseWitness.minpolyCoeffs
-      (tags87691.map (fun t => linearCoeffs t.1)) cert87691 = true := by decide +kernel
+      (tags87691.map (fun t => linearCoeffs t.1)) cert87691 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87691 : familyChecked 87691 tags87691 cert87691 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -3799,7 +3836,9 @@ private noncomputable def cert87803 : Certificate := ⟨[
 
 private theorem cover87803 :
     verify 87803 87803 ElevenDenseWitness.minpolyCoeffs
-      (tags87803.map (fun t => linearCoeffs t.1)) cert87803 = true := by decide +kernel
+      (tags87803.map (fun t => linearCoeffs t.1)) cert87803 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87803 : familyChecked 87803 tags87803 cert87803 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -3982,7 +4021,9 @@ private noncomputable def cert87869 : Certificate := ⟨[
 
 private theorem cover87869 :
     verify 87869 87869 ElevenDenseWitness.minpolyCoeffs
-      (tags87869.map (fun t => linearCoeffs t.1)) cert87869 = true := by decide +kernel
+      (tags87869.map (fun t => linearCoeffs t.1)) cert87869 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87869 : familyChecked 87869 tags87869 cert87869 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -4319,7 +4360,9 @@ private noncomputable def cert87911 : Certificate := ⟨[
 
 private theorem cover87911 :
     verify 87911 87911 ElevenDenseWitness.minpolyCoeffs
-      (tags87911.map (fun t => linearCoeffs t.1)) cert87911 = true := by decide +kernel
+      (tags87911.map (fun t => linearCoeffs t.1)) cert87911 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87911 : familyChecked 87911 tags87911 cert87911 = true := by
   apply Bool.and_eq_true_iff.mpr
@@ -4501,7 +4544,9 @@ private noncomputable def cert87977 : Certificate := ⟨[
 
 private theorem cover87977 :
     verify 87977 87977 ElevenDenseWitness.minpolyCoeffs
-      (tags87977.map (fun t => linearCoeffs t.1)) cert87977 = true := by decide +kernel
+      (tags87977.map (fun t => linearCoeffs t.1)) cert87977 = true := by
+  apply BealVerifierBenchmark.verified_of_fast
+  decide +kernel
 
 private theorem checked87977 : familyChecked 87977 tags87977 cert87977 = true := by
   apply Bool.and_eq_true_iff.mpr

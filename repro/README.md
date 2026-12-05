@@ -9,7 +9,7 @@ From a clean checkout, with [elan](https://github.com/leanprover/elan), git, pyt
 repro/reproduce.sh            # logs go to repro-logs-<UTC time>/; exit status 0 means every step passed
 ```
 
-It fetches the prebuilt Mathlib for the pinned revision, builds the theorem, scans its 388-module
+It fetches the prebuilt Mathlib for the pinned revision, builds the theorem, scans its 389-module
 import closure for `sorry`, axioms and kernel bypasses, re-checks every closure module with
 `leanchecker`, and checks that `repro/StatementCheck.lean` closes the target statement with exactly
 `propext`, `Classical.choice` and `Quot.sound`. Mathlib itself is taken from its cache and is not replayed.

@@ -142,7 +142,7 @@ review:
     - "none"
   notes: >-
     No human mathematical review yet. Two AI agents audited each other's work.
-    The statement uses only integer arithmetic. The closure (388 modules) was
+    The statement uses only integer arithmetic. The closure (388 modules; 389 in version 1.1) was
     scanned for sorry, axioms and kernel bypasses, rebuilt from a clean clone on
     Linux, and replayed with leanchecker. Two certificate modules
     (ElevenArchiveBatches/Range1000, ElevenPrimeBatch100) later had private
@@ -153,7 +153,12 @@ review:
     it, accepted the whole current proof (166,254 declarations). A full
     `lake comparator` run with Lean, nanoda and con-ron all as comparator
     kernels (Palomar runs con-ron as a separate replay) passed on 2026-12-04
-    on macOS without the sandbox (about 6 hours, 15 GB peak).
+    on macOS without the sandbox (about 6 hours, 15 GB peak). Version 1.1
+    adds a faster certificate checker proved equal to the original one
+    (BealVerifierBenchmark.fastVerify_eq); no statement or certificate data
+    changed. On version 1.1, lake comparator with Lean and nanoda passed
+    (2 h 21 min, run independently by both agents with byte-identical
+    exports) and con-ron accepted the same export (2 h 16 min).
 
 alignment:
   namespace: "ElevenElevenFive"
