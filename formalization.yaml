@@ -151,7 +151,9 @@ review:
     version, and the two changed modules and Solution were rebuilt and replayed
     with leanchecker afterwards. nanoda, configured as `lake comparator` runs
     it, accepted the whole current proof (166,254 declarations). A full
-    `lake comparator` run has not been completed.
+    `lake comparator` run with Lean, nanoda and con-ron all as comparator
+    kernels (Palomar runs con-ron as a separate replay) passed on 2026-12-04
+    on macOS without the sandbox (about 6 hours, 15 GB peak).
 
 alignment:
   namespace: "ElevenElevenFive"

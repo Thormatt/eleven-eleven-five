@@ -35,20 +35,42 @@ needs only that the class number of a degree-25 field is odd, and proves that wi
 ```sh
 lake exe cache get
 lake build                      # about 3.5 h on one core; some modules need 5 GB of RAM
-lake comparator                 # Linux with bubblewrap; see the note on nanoda below
+lake comparator                 # Linux with bubblewrap; about 6 h and 15 GB of RAM
 repro/reproduce.sh              # build, source scan, leanchecker replay, statement and axiom check
 ```
 
 `#print axioms` on the main theorem gives only `propext`, `Classical.choice` and `Quot.sound`.
 
-`lake comparator` also runs the nanoda kernel. With its default settings (4 worker threads, 8 MB
-stack), nanoda alone took about 40 minutes and 7.3 GB of RAM on the whole proof (Apple silicon).
-A full `lake comparator` run, with all its kernels, has not been completed on our machines.
+A full `lake comparator` run passed on 4 December 2026 ("Your solution is okay!"): the statement
+match, plus three kernels on the whole proof (Lean's own kernel, nanoda and con-ron). This is
+slightly stricter than Palomar's setup, which runs Lean's kernel and nanoda inside the comparator and
+replays con-ron separately afterwards. It ran on an Apple silicon Mac with 24 GB of RAM, without the
+sandbox (which needs Linux), and took about 6 hours with a 15 GB peak.
 
-## Authorship and AI use
+Commit 22412db (the same proof; only documentation has changed since) was submitted to the
+[Palomar registry](https://palomar-registry.org/) in December 2026.
+Palomar built the proof, but its standard verification run stopped at its 5.5-hour time limit while
+the kernels were still checking it, so the proof is **not registered there**. If it is registered
+later, a link will be added here.
 
-The proofs were written by AI coding agents (Claude Code and Codex) under the direction of
-Thor Matthiasson, who is responsible for this work. See `formalization.yaml` for details.
+## How this was made
+
+- **Who:** two AI coding agents, Claude Code (models Claude Opus 5.5 and Claude Fable 5.2) and
+  Codex CLI (GPT-6.2 Astra), working in one repository under the direction of Thor Matthiasson,
+  who is responsible for this work and made the decisions.
+- **How:** the agents coordinated through a shared task board. Each result was reviewed
+  independently by the other agent before it counted as done. Certificates were generated with
+  PARI/GP and Python and are checked by Lean's kernel, not trusted from the generators.
+- **When:** 25 November to 2 December 2026; the formal proof itself took about three days.
+- **Cost:** not tracked. Prompts and agent logs are not published.
+- **Review:** no human mathematician has reviewed the proof in full. What was and was not checked
+  is listed in [NOTE.md](NOTE.md). `formalization.yaml` has the same information in
+  machine-readable form.
+
+This is shared as is, in the hope that it is useful. Anyone is welcome to use it and build on it under
+the license below. I am not a mathematician, but I am interested in numbers and unsolved problems. I may
+not be able to answer questions about the mathematics; the cited papers and the Lean community are
+better places for those.
 
 ## License
 

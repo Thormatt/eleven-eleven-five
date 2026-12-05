@@ -102,8 +102,9 @@ What this work adds:
 | Clean-clone build, `leanchecker` replay of the 388-module closure, and statement check on Linux (`repro/reproduce.sh`, Docker aarch64; generated C files deleted mid-run for disk space) | done |
 | Second, independent kernel: nanoda on the whole proof (one export of the main theorem and all its dependencies), configured as `lake comparator` runs it (4 worker threads, default 8 MB stack) | done: 166,254 declarations, zero typechecker errors and one pretty-printer diagnostic (41 min, 7.3 GB) |
 | The same, single-threaded with a 64 MB stack, on the earlier version of two certificate modules (see below) | done: 166,249 declarations, zero typechecker errors and one pretty-printer diagnostic (2.0 h, 3.6 GB) |
-| Full `lake comparator` run with the con-ron kernel as well (Challenge/Solution statement match) | **not completed**: stopped twice on a 24 GB machine for lack of memory while con-ron was checking the proof |
-| Mathlib replayed by Lean's kernel | **not done** (nanoda, above, did check every Mathlib declaration the proof uses) |
+| Full `lake comparator` run (Challenge/Solution statement match; Lean, nanoda and con-ron kernels on the whole proof, all three inside the comparator, whereas Palomar replays con-ron separately) | done (macOS, without the Linux sandbox): "Your solution is okay!"; con-ron accepted 163,704 declarations; 6.1 h, 15 GB peak. Two earlier attempts on the same machine had been stopped for lack of free memory |
+| Palomar registry verification (December 2026) | **not completed**: the build passed (29 min, 16 cores); the kernel check was stopped at the standard 5.5-hour limit |
+| Mathlib declarations the proof uses, rechecked by Lean's kernel | done as part of the `lake comparator` run above, which checks the exported theorem with all its dependencies (nanoda did the same earlier). The rest of Mathlib was not replayed |
 | CK and BCDF: comparison with the journal versions | **not done** |
 
 The two certificate modules `ElevenArchiveBatches/Range1000` and `ElevenPrimeBatch100` were changed

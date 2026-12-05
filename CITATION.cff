@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The residual case of x^11 + y^11 = z^5 in Lean"
+abstract: >-
+  A Lean 4 / Mathlib proof that every primitive integer solution of
+  a^11 + b^11 = c^5 with abc ≠ 0 and 10 | ab has 11 | a + b, the class of
+  solutions left open by Chen–Koutsianas and Billerey–Chen–Dieulefait–Freitas.
+  The method adapts Best–Dahmen–Freitas; the same route was sketched earlier in
+  Remark 7.12 of M. Jaswal's preprint (doi:10.5281/zenodo.23149241). The proof
+  was written by AI coding agents (Claude Code and Codex) under the author's
+  direction and has had no human mathematical review.
+authors:
+  - given-names: Thor
+    family-names: Matthiasson
+license: Apache-2.0
+repository-code: "https://github.com/Thormatt/eleven-eleven-five"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - generalized Fermat equation
+  - Beal conjecture
+version: "1.0.0"
+date-released: "2026-12-04"
