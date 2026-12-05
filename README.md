@@ -2,6 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24851522.svg)](https://doi.org/10.5281/zenodo.24851522)
 
+Registered on the [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000059&version=1) as **PALOMAR-2026-12-05-000059** (version 1.1, commit
+`2efeed9`): Palomar's own Linux run checked it with Lean's kernel and nanoda against the challenge statement.
+
 A Lean 4 / Mathlib proof of the following theorem.
 
 > Let a, b, c be integers with abc ≠ 0, gcd(a, b, c) = 1 and a¹¹ + b¹¹ = c⁵. If 10 divides ab,
@@ -69,8 +72,13 @@ certificate checker skips zero coefficients. `BealVerifierBenchmark.fastVerify_e
 gives the same answer as the old one on every input, and 2,687 certificate proofs now go through
 it. No theorem statement and no certificate data changed: the 150 changed files differ from
 version 1.0.0 only in one added import and in how those proofs end. The Lean + nanoda check
-takes about 40 % less time. Whether that is enough for Palomar's time limit is not yet known; the result will be
-added here.
+takes about 40 % less time.
+
+Palomar verified version 1.1 (commit `2efeed9`) on 5 December 2026 and registered it as
+[PALOMAR-2026-12-05-000059](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000059&version=1). In its sandboxed Linux run (16 cores) the build took 18 min and the
+Lean + nanoda check 3 h 55 min, inside the 5.5-hour limit. Palomar's separate con-ron replay has a
+30-minute cap and stopped at it ("declined (capacity)"), which Palomar records as a warning; con-ron
+accepted the whole proof in the local run listed above.
 
 ## How this was made
 

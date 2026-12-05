@@ -106,7 +106,7 @@ What this work adds:
 | Palomar registry verification of version 1.0.0 (December 2026) | **not completed**: the build passed (29 min, 16 cores); the kernel check was stopped at the standard 5.5-hour limit |
 | Version 1.1: `lake comparator` with Palomar's protected configuration (Lean and nanoda), on the version 1.1 files (they match this `MANIFEST.sha256`) | done twice, independently by each agent (macOS, without the Linux sandbox): "Your solution is okay!", 2 h 21 min, 7.6 GB peak; the two solution exports are byte-identical |
 | Version 1.1: con-ron on that export, as Palomar replays it (2 workers, verified mode) | done: accepted 163,730 declarations, 2 h 16 min, 10.3 GB |
-| Version 1.1: Palomar registry verification | not yet submitted |
+| Version 1.1: Palomar registry verification (commit `2efeed9`, 5 December 2026) | **passed and registered** as [PALOMAR-2026-12-05-000059](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000059&version=1): "nanoda kernel accepts the solution", "Lean default kernel accepts the solution" in Palomar's sandboxed Linux run; build 18 min, Lean + nanoda 3 h 55 min. The separate con-ron replay stopped at its 30-minute cap (recorded as a warning, "declined (capacity)") |
 | Mathlib declarations the proof uses, rechecked by Lean's kernel | done as part of the `lake comparator` run above, which checks the exported theorem with all its dependencies (nanoda did the same earlier). The rest of Mathlib was not replayed |
 | CK and BCDF: comparison with the journal versions | **not done** |
 
